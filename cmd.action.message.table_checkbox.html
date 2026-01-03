@@ -1,0 +1,296 @@
+<div class="cmd cmd-widget reportModeHidden" data-type="action" data-subtype="message" data-template="default" data-cmd_id="#id#" data-cmd_uid="#uid#" data-version="#version#" data-eqLogic_id="#eqLogic_id#">
+    <!-- Widget name : cmd.action.message.table_checkbox
+    Auteur        : Phpvarious
+    Version actuelle : 03/01/2026 20h55
+    Lien          : https://community.jeedom.com/t/tableau-avec-case-a-cocher-et-action-a-la-coche-ou-decoche/142387
+  -->
+  <div class="title #hide_name#">
+    <div class="cmdName">#name_display#</div>
+  </div>
+  <div class="content">
+    <div id ="tableContainer_#uid#"></div>
+    <a class="btn btn-sm btn-success disabled" id="bt_#uid#_save" style="color: var(--sc-lightTxt-color) !important;background-color: var(--al-success-color) !important;"><i class="fas fa-check-circle"></i> Enregistrer</a>
+  </div>
+  <template>
+    <div></div>
+    <div>rows : {{Nom des lignes séparés par le caractère}} | ({{Ex : Lundi|Mardi|Mercredi}}).</div>
+    <div>columns : {{Nom des colonnes séparés par le caractère}} | ({{Ex : 8h|10h|12h}}).</div>
+    <div>type : Type de widget | (checkbox ou switch).</div>
+    <div>┌───────── Checkbox ─────────</div>
+    <div>&nbsp;| widthCheckbox : Taille de la checkbox. (Ex:20 | Défaut : 15)</div>
+    <div>&nbsp;| radiusCheckbox : arrondis de la checkbox en % (Ex : 50 (= rond) | Défaut : 0)</div>
+    <div>&nbsp;| ──── Défaut checkbox ────</div>
+    <div>&nbsp;| checkedColor : Couleur de la checkbox (V) par défaut. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| checkedBackground : Couleur de fond de la checkBox par défaut si activée. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| notCheckedBackground : Couleur de fond de la checkBox par défaut si désactivée. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| ──── Checkbox modified and checked ────</div>
+    <div>&nbsp;| checkedModifyColor : Couleur "V" de la checkbox en cas de modification et si checkée. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| checkedModifyBackground : Couleur de fond de la checkBox en cas de modification et si checkée. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| ──── Checkbox modified and unchecked ────</div>
+    <div>&nbsp;| notCheckedModifyBackground : Couleur de fond de la checkBox en cas de modification et si non checkée. (Ex: red, #ffffff)</div>
+    <div>┌───────── Switch ─────────</div>
+    <div>&nbsp;| widthSwitch : Taille du switch. (Ex:20 | Défaut : 40)</div>
+    <div>&nbsp;| ──── Défaut switch ────</div>
+    <div>&nbsp;| switchedBackground : Couleur de fond du switch commuté par défaut. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| switchedColor : Couleur de la pastille commutée par défaut. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| noSwitchedBackground : Couleur de fond du switch non commuté par défaut. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| noSwitchedColor : Couleur de la pastille non commutée par défaut. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| ──── Switch modified and switched ────</div>
+    <div>&nbsp;| switchedModifyBackground : Couleur de fond du switch commuté et modifié. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| switchedModifyColor : Couleur de la pastille commutée et modifiée. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| ──── Switch modified and unswitched ────</div>
+    <div>&nbsp;| noSwitchedModifyBackground : Couleur de fond du switch non commuté et modifié. (Ex: red, #ffffff)</div>
+    <div>&nbsp;| noSwitchedModifyColor : Couleur de la pastille non commutée et modifiée. (Ex: red, #ffffff)</div>
+    
+  </template>
+  <script>
+    var debug#id# = ('#debug#' == 1) ? true : false;
+    var obj_#uid# = ''
+    
+    var daysString = 'Ligne1|Ligne2|Ligne3|Ligne4|Ligne5'
+    var timesString = 'colonne1|colonne2|colonne3|colonne4|colonne5'
+    
+    var type_#uid# = 'checkbox'
+    
+    if ('#rows#' != '#' + 'rows#') daysString = '#rows#'
+    if ('#columns#' != '#' + 'columns#') timesString = '#columns#'
+    if ('#type#' != '#' + 'type#') type_#uid# = '#type#'
+    ///  Checkbox  \\\
+    if ('#widthCheckbox#' != '#' + 'widthCheckbox#' && !isNaN('#widthCheckbox#')) document.documentElement.style.setProperty('--size_#uid#', '#widthCheckbox#'+'px')
+    if ('#radiusCheckbox#' != '#' + 'radiusCheckbox#' && !isNaN('#radiusCheckbox#')) document.documentElement.style.setProperty('--checkBoxRadius_#uid#', '#radiusCheckbox#'+'%')
+    if ('#checkedColor#' != '#' + 'checkedColor#') document.documentElement.style.setProperty('--checkedColor_#uid#', '#checkedColor#')
+    if ('#checkedBackground#' != '#' + 'checkedBackground#') document.documentElement.style.setProperty('--checkedBackground_#uid#', '#checkedBackground#')
+    if ('#notCheckedBackground#' != '#' + 'notCheckedBackground#') document.documentElement.style.setProperty('--notCheckedBackground_#uid#', '#notCheckedBackground#')
+    if ('#checkedModifyColor#' != '#' + 'checkedModifyColor#') document.documentElement.style.setProperty('--checkedModifyColor_#uid#', '#checkedModifyColor#')
+    if ('#checkedModifyBackground#' != '#' + 'checkedModifyBackground#') document.documentElement.style.setProperty('--checkedModifyBackground_#uid#', '#checkedModifyBackground#')
+    if ('#notCheckedModifyBackground#' != '#' + 'notCheckedModifyBackground#') document.documentElement.style.setProperty('--notCheckedModifyBackground_#uid#', '#notCheckedModifyBackground#')
+    ///  Switch  \\\
+    if ('#widthSwitch#' != '#' + 'widthSwitch#' && !isNaN('#widthSwitch#')) document.documentElement.style.setProperty('--widthSwitch_#uid#', '#widthSwitch#'+'px')
+    if ('#switchedBackground#' != '#' + 'switchedBackground#') document.documentElement.style.setProperty('--switchedBackground_#uid#', '#switchedBackground#')
+    if ('#noSwitchedBackground#' != '#' + 'noSwitchedBackground#') document.documentElement.style.setProperty('--noSwitchedBackground_#uid#', '#noSwitchedBackground#')
+    if ('#switchedColor#' != '#' + 'switchedColor#') document.documentElement.style.setProperty('--switchedColor_#uid#', '#switchedColor#')
+    if ('#noSwitchedColor#' != '#' + 'noSwitchedColor#') document.documentElement.style.setProperty('--noSwitchedColor_#uid#', '#noSwitchedColor#')
+    if ('#switchedModifyBackground#' != '#' + 'switchedModifyBackground#') document.documentElement.style.setProperty('--switchedModifyBackground_#uid#', '#switchedModifyBackground#')
+    if ('#switchedModifyColor#' != '#' + 'switchedModifyColor#') document.documentElement.style.setProperty('--switchedModifyColor_#uid#', '#switchedModifyColor#')
+    if ('#noSwitchedModifyBackground#' != '#' + 'noSwitchedModifyBackground#') document.documentElement.style.setProperty('--noSwitchedModifyBackground_#uid#', '#noSwitchedModifyBackground#')
+    if ('#noSwitchedModifyColor#' != '#' + 'noSwitchedModifyColor#') document.documentElement.style.setProperty('--noSwitchedModifyColor_#uid#', '#noSwitchedModifyColor#')
+    
+    
+    var daysArray = daysString.replace(/[^a-zA-Z0-9|]/g,'').split('|')
+    var timesArray = timesString.replace(/[^a-zA-Z0-9|]/g,'').split('|')
+    
+    var newTableLayout = document.createElement('table')
+    newTableLayout.addClass('table table-condensed')
+    newTableLayout.setAttribute('id', 'table_#uid#')
+    
+    // THEAD //
+    var thead = document.createElement('thead')
+    var newTr = document.createElement('tr')
+    newTr.insertAdjacentHTML('beforeend', '<td></td>')
+    for (i = 0; i <= timesArray.length-1; i++) {
+      var newTd = '<td data-line="0" data-column="' + i + '">' + timesArray[i] + '</td>'
+      newTr.insertAdjacentHTML('beforeend', newTd)
+    }
+    thead.appendChild(newTr)
+    newTableLayout.appendChild(thead)
+    
+    // TBODY //
+    newTableLayout.appendChild(document.createElement('tbody'))
+    for (i = 0; i <= daysArray.length-1; i++) {
+      var newTr = document.createElement('tr')
+      newTr.setAttribute('data-day', daysArray[i])
+      newTr.insertAdjacentHTML('beforeend', '<td>' + daysArray[i] + '</td>')
+      for (j = 0; j <= timesArray.length-1; j++) {
+        if (type_#uid# == 'switch') {
+          var newTd = '<td><input id="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="switch_#uid# #uid#Attr" type="checkbox" data-l1key="' + daysArray[i] + '" data-l2key="' + timesArray[j] + '"/><label for="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="binarySwitch#id#"></label></td>'
+        } else {
+          var newTd = '<td><input id="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="#uid#Attr" type="checkbox" data-l1key="' + daysArray[i] + '" data-l2key="' + timesArray[j] + '"></td>'
+        }
+        newTr.insertAdjacentHTML('beforeend', newTd)
+      }
+      newTableLayout.tBodies[0].appendChild(newTr)
+    }
+    
+    // INJECT DOM
+    document.getElementById('tableContainer_#uid#').append(newTableLayout)
+    
+    // SAVE
+    document.getElementById('bt_#uid#_save')?.addEventListener('click', function(event) {
+      var value = document.getElementById('table_#uid#')?.getJeeValues('.#uid#Attr')[0] || ''
+      if (value != '') {
+        event.target.addClass('disabled')
+        jeedom.cmd.execute({ id: '#id#', value: { title: '', message: JSON.stringify(value) } })
+      }
+    })
+    
+    // EVENT CHECKBOX
+    document.getElementById('table_#uid#')?.addEventListener('change', function(event) {
+      if (event.target.getAttribute('type') == 'checkbox') {
+        // checkbox
+        event.target.setAttribute('data-checked', event.target.checked)
+        if (isset(event.target.getAttribute('data-l1key')) && isset(event.target.getAttribute('data-l2key'))) {
+          if (isset(obj[event.target.getAttribute('data-l1key')]) && isset(obj[event.target.getAttribute('data-l1key')][event.target.getAttribute('data-l2key')])) {
+            if (obj[event.target.getAttribute('data-l1key')][event.target.getAttribute('data-l2key')] != event.target.checked) event.target.addClass('modify')
+            else event.target.removeClass('modify')
+          } else {
+            event.target.addClass('modify')
+          }
+        }
+        // save button
+        let value = document.getElementById('table_#uid#')?.getJeeValues('.#uid#Attr')[0] || ''
+        if (JSON.stringify(obj) != JSON.stringify(value)) {
+          document.getElementById('bt_#uid#_save').removeClass('disabled')
+        } else {
+          document.getElementById('table_#uid#').querySelectorAll('input[type=checkbox]').removeClass('modify')
+          document.getElementById('bt_#uid#_save').addClass('disabled')
+        }
+      }
+    })
+    
+    // UPDATE
+    jeedom.cmd.addUpdateFunction('#id#', function(_options) {
+      if (debug#id#) console.log('┌─────────────────── Widget checkbox [#id#] en debug [addUpdateFunction()] ───────────────')
+      if (debug#id#) console.table(_options)
+      if (is_object(cmd = document.querySelector('.cmd[data-cmd_uid="#uid#"]'))) {
+        try {
+          obj = JSON.parse(_options.display_value)
+          document.getElementById('table_#uid#')?.setJeeValues(obj, '.#uid#Attr')
+          document.getElementById('tableContainer_#uid#').querySelectorAll('input[type=checkbox]').forEach(_checkbox => {
+            if (isset(_checkbox.getAttribute('data-l1key')) && isset(_checkbox.getAttribute('data-l2key'))) {
+              if (isset(obj[_checkbox.getAttribute('data-l1key')]) && isset(obj[_checkbox.getAttribute('data-l1key')][_checkbox.getAttribute('data-l2key')])) {
+                if (obj[_checkbox.getAttribute('data-l1key')][_checkbox.getAttribute('data-l2key')] != _checkbox.checked) _checkbox.addClass('modify')
+                else _checkbox.removeClass('modify')
+              } else {
+                _checkbox.setAttribute('data-checked', false)
+                _checkbox.addClass('modify')
+              }
+            }
+          })
+          let value = document.getElementById('table_#uid#')?.getJeeValues('.#uid#Attr')[0] || ''
+          if (JSON.stringify(obj) != JSON.stringify(value)) {
+            document.getElementById('bt_#uid#_save').removeClass('disabled')
+          }
+        } catch (ex) {
+          if (_options.display_value == '') {
+            obj = ''
+            document.getElementById('tableContainer_#uid#').querySelectorAll('input[type=checkbox]').forEach(_checkbox => {
+              _checkbox.setAttribute('data-checked', false)
+              _checkbox.addClass('modify')
+              document.getElementById('bt_#uid#_save').removeClass('disabled')
+            })
+          } else {
+            if (debug#id#) console.log('Erreur lors du parse de la valeur, verifiez la console error')
+            console.error(ex);
+          }
+        }
+      }
+    })
+    
+    // INIT
+    jeedom.cmd.refreshValue([{ cmd_id: '#id#', value: '#value#', display_value: '#state#', valueDate: '#valueDate#', collectDate: '#collectDate#', alertLevel: '#alertLevel#', unit: '#unite#' }])
+  </script>
+  
+  <style>
+    :root {
+      --checkedColor_#uid#: var(--txt-color);
+      --checkedBackground_#uid#: var(--form-bg-color);
+      --notCheckedBackground_#uid#: var(--el-defaultColor);
+      
+      --checkedModifyColor_#uid#: var(--al-warning-color);
+      --checkedModifyBackground_#uid#: var(--form-bg-color);
+      --notCheckedModifyBackground_#uid#: var(--al-warning-color);
+      --size_#uid#: 15px;
+      --checkBoxRadius_#uid#: 0%;
+      
+      --widthSwitch_#uid#: 40px;      
+      --switchedBackground_#uid# : var(--bt-success-color);
+      --switchedColor_#uid# : #ffffff;
+      --noSwitchedBackground_#uid# : var(--btn-default-color);
+      --noSwitchedColor_#uid# : #ffffff;
+      --switchedModifyBackground_#uid#: var(--al-warning-color);
+      --switchedModifyColor_#uid#: #ffffff;
+      --noSwitchedModifyBackground_#uid#: var(--al-warning-color);
+      --noSwitchedModifyColor_#uid#: #ffffff;
+    }
+    table#table_#uid# input[type=checkbox][data-checked='false'].modify {
+      background: var(--notCheckedModifyBackground_#uid#) !important;
+    }
+    table#table_#uid# input[type=checkbox][data-checked='true'].modify {
+      color: var(--checkedModifyColor_#uid#) !important;
+      background: var(--checkedModifyBackground_#uid#) !important;
+    }
+    table#table_#uid# input[type=checkbox]:not(.switch_#uid#) {
+      margin: 5px !important;
+      color: var(--checkedColor_#uid#);
+      background: var(--btn-default-color); !important;
+      width: var(--size_#uid#) !important;
+      height: var(--size_#uid#);
+      font-size: calc(var(--size_#uid#) - 1px) !important;
+      border-radius : var(--checkBoxRadius_#uid#) !important;
+    }
+    table#table_#uid# input[type=checkbox][data-checked='true'] {
+      background: var(--checkedBackground_#uid#) !important;
+    }
+    table#table_#uid# input[type=checkbox][data-checked='false'] {
+      background: var(--notCheckedBackground_#uid#) !important;
+    }
+    table#table_#uid# td {
+      text-align: center;
+    }
+    
+    table#table_#uid# input.switch_#uid# {
+      visibility: hidden;
+      position: absolute;
+    }
+    .binarySwitch#id# {
+	  cursor: pointer;
+	  text-indent: -9999px;
+	  width: var(--widthSwitch_#uid#);
+	  height: calc(var(--widthSwitch_#uid#) / 2);
+	  background-color: var(--btn-default-color);
+      border-radius: 50px;
+	  position: relative;
+      margin-bottom: 0px; /* pour contrer le boostrap */
+    }
+    table#table_#uid# input[data-checked='true'] + label.binarySwitch#id# {
+	  background: var(--switchedBackground_#uid#);
+    }
+    table#table_#uid# input[data-checked='false'] + label.binarySwitch#id# {
+	  background: var(--noSwitchedBackground_#uid#);
+    }
+    table#table_#uid# input[type=checkbox][data-checked='true'].modify + .binarySwitch#id# {
+      background: var(--switchedModifyBackground_#uid#);
+    }
+    table#table_#uid# input[type=checkbox][data-checked='false'].modify + .binarySwitch#id# {
+      background: var(--noSwitchedModifyBackground_#uid#);
+    }
+    label.binarySwitch#id#::after {
+	  content: '';
+	  position: absolute;
+	  top: 3px;
+	  left: 5px;
+	  width: calc((var(--widthSwitch_#uid#) / 2) - 6px);
+	  height: calc((var(--widthSwitch_#uid#) / 2) - 6px);
+      background: #ffffff;
+	  border-radius: 40px;
+	  transition: 0.3s;
+    }
+    label.binarySwitch#id#:active:after {
+	  width: 30px;
+    }
+    table#table_#uid# input[type=checkbox][data-checked='true'] + label.binarySwitch#id#::after {
+      background: var(--switchedColor_#uid#);
+      left: calc(100% - 5px);
+	  transform: translateX(-100%);
+    }
+    table#table_#uid# input[type=checkbox][data-checked='false'] + label.binarySwitch#id#::after {
+      background: var(--noSwitchedColor_#uid#);
+    }
+    table#table_#uid# input[type=checkbox][data-checked='true'].modify + label.binarySwitch#id#::after {
+      background: var(--switchedModifyColor_#uid#);
+    }
+    table#table_#uid# input[type=checkbox][data-checked='false'].modify + label.binarySwitch#id#::after {
+      background: var(--noSwitchedModifyColor_#uid#);
+    }
+  </style>
+</div>
