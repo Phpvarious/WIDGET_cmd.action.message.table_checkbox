@@ -44,7 +44,7 @@
     
   </template>
   <script>
-    var debug#id# = ('#debug#' == 1) ? true : false;
+    var debug#uid# = ('#debug#' == 1) ? true : false;
     var obj_#uid# = ''
     
     var daysString = 'Ligne1|Ligne2|Ligne3|Ligne4|Ligne5'
@@ -102,7 +102,7 @@
       newTr.insertAdjacentHTML('beforeend', '<td>' + daysArray[i] + '</td>')
       for (j = 0; j <= timesArray.length-1; j++) {
         if (type_#uid# == 'switch') {
-          var newTd = '<td><input id="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="switch_#uid# #uid#Attr" type="checkbox" data-l1key="' + daysArray[i] + '" data-l2key="' + timesArray[j] + '"/><label for="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="binarySwitch#id#"></label></td>'
+          var newTd = '<td><input id="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="switch_#uid# #uid#Attr" type="checkbox" data-l1key="' + daysArray[i] + '" data-l2key="' + timesArray[j] + '"/><label for="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="binarySwitch#uid#"></label></td>'
         } else {
           var newTd = '<td><input id="' + daysArray[i] + '_' + timesArray[j] + '_#uid#" class="#uid#Attr" type="checkbox" data-l1key="' + daysArray[i] + '" data-l2key="' + timesArray[j] + '"></td>'
         }
@@ -149,8 +149,8 @@
     
     // UPDATE
     jeedom.cmd.addUpdateFunction('#id#', function(_options) {
-      if (debug#id#) console.log('┌─────────────────── Widget checkbox [#id#] en debug [addUpdateFunction()] ───────────────')
-      if (debug#id#) console.table(_options)
+      if (debug#uid#) console.log('┌─────────────────── Widget checkbox [#id#] en debug [addUpdateFunction()] ───────────────')
+      if (debug#uid#) console.table(_options)
       if (is_object(cmd = document.querySelector('.cmd[data-cmd_uid="#uid#"]'))) {
         try {
           obj = JSON.parse(_options.display_value)
@@ -179,7 +179,7 @@
               document.getElementById('bt_#uid#_save').removeClass('disabled')
             })
           } else {
-            if (debug#id#) console.log('Erreur lors du parse de la valeur, verifiez la console error')
+            if (debug#uid#) console.log('Erreur lors du parse de la valeur, verifiez la console error')
             console.error(ex);
           }
         }
@@ -242,7 +242,7 @@
       visibility: hidden;
       position: absolute;
     }
-    .binarySwitch#id# {
+    .binarySwitch#uid# {
 	  cursor: pointer;
 	  text-indent: -9999px;
 	  width: var(--widthSwitch_#uid#);
@@ -252,19 +252,19 @@
 	  position: relative;
       margin-bottom: 0px; /* pour contrer le boostrap */
     }
-    table#table_#uid# input[data-checked='true'] + label.binarySwitch#id# {
+    table#table_#uid# input[data-checked='true'] + label.binarySwitch#uid# {
 	  background: var(--switchedBackground_#uid#);
     }
-    table#table_#uid# input[data-checked='false'] + label.binarySwitch#id# {
+    table#table_#uid# input[data-checked='false'] + label.binarySwitch#uid# {
 	  background: var(--noSwitchedBackground_#uid#);
     }
-    table#table_#uid# input[type=checkbox][data-checked='true'].modify + .binarySwitch#id# {
+    table#table_#uid# input[type=checkbox][data-checked='true'].modify + .binarySwitch#uid# {
       background: var(--switchedModifyBackground_#uid#);
     }
-    table#table_#uid# input[type=checkbox][data-checked='false'].modify + .binarySwitch#id# {
+    table#table_#uid# input[type=checkbox][data-checked='false'].modify + .binarySwitch#uid# {
       background: var(--noSwitchedModifyBackground_#uid#);
     }
-    label.binarySwitch#id#::after {
+    label.binarySwitch#uid#::after {
 	  content: '';
 	  position: absolute;
 	  top: 3px;
@@ -275,21 +275,21 @@
 	  border-radius: 40px;
 	  transition: 0.3s;
     }
-    label.binarySwitch#id#:active:after {
+    label.binarySwitch#uid#:active:after {
 	  width: 30px;
     }
-    table#table_#uid# input[type=checkbox][data-checked='true'] + label.binarySwitch#id#::after {
+    table#table_#uid# input[type=checkbox][data-checked='true'] + label.binarySwitch#uid#::after {
       background: var(--switchedColor_#uid#);
       left: calc(100% - 5px);
 	  transform: translateX(-100%);
     }
-    table#table_#uid# input[type=checkbox][data-checked='false'] + label.binarySwitch#id#::after {
+    table#table_#uid# input[type=checkbox][data-checked='false'] + label.binarySwitch#uid#::after {
       background: var(--noSwitchedColor_#uid#);
     }
-    table#table_#uid# input[type=checkbox][data-checked='true'].modify + label.binarySwitch#id#::after {
+    table#table_#uid# input[type=checkbox][data-checked='true'].modify + label.binarySwitch#uid#::after {
       background: var(--switchedModifyColor_#uid#);
     }
-    table#table_#uid# input[type=checkbox][data-checked='false'].modify + label.binarySwitch#id#::after {
+    table#table_#uid# input[type=checkbox][data-checked='false'].modify + label.binarySwitch#uid#::after {
       background: var(--noSwitchedModifyColor_#uid#);
     }
   </style>
